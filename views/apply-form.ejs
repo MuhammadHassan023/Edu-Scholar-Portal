@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Apply for Scholarship</title>
+</head>
+<body>
+<nav>
+    <h2 style="color: white; margin:0;">EduScholar</h2>
+    <div>
+        <a href="/home">All Scholarships</a>
+    </div>
+</nav>
+
+    <div class="container" style="max-width: 800px; margin-top: 30px;">
+        <div class="apply-container" style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="color: var(--primary); margin-bottom: 10px;">Scholarship Application</h1>
+                <p>Applying for: <strong style="color: var(--secondary);"><%= scholarship.name %></strong> at <strong><%= scholarship.institute %></strong></p>
+            </div>
+
+            <form action="/submit-application" method="POST">
+                <input type="hidden" name="scholarshipId" value="<%= scholarship._id %>">
+                <input type="hidden" name="scholarshipName" value="<%= scholarship.name %>">
+
+                <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px;">Personal Details</h3>
+                
+                <label>Full Name</label>
+                <input type="text" name="studentName" placeholder="Enter your full name" required>
+
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        <label>Email Address</label>
+                        <input type="email" name="studentEmail" placeholder="example@mail.com" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>CNIC Number</label>
+                        <input type="text" name="studentCnic" placeholder="42101-XXXXXXX-X" required>
+                    </div>
+                </div>
+
+                <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px;">Academic Information</h3>
+
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        <label>Recent Degree</label>
+                        <input type="text" name="recentDegree" placeholder="e.g., Matric, FSC, Bachelor" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Obtained Marks / Percentage</label>
+                        <input type="number" name="marks" placeholder="e.g., 850 or 85" required>
+                    </div>
+                </div>
+
+                <label>Passing Year</label>
+                <input type="number" name="passingYear" placeholder="e.g., 2024" required>
+
+                <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px;">Additional Information</h3>
+
+                <label>Why do you need this scholarship?</label>
+                <textarea name="reason" rows="5" placeholder="Briefly describe your financial background or academic goals..." required></textarea>
+
+                <button type="submit" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 20px;">Submit Full Application</button>
+                <p style="text-align: center; margin-top: 15px;"><a href="/home" style="color: #666; text-decoration: none;">← Cancel and go back</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

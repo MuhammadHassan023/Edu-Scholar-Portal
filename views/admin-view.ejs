@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Admin Dashboard | Applications</title>
+</head>
+<body>
+<nav>
+    <h2>EduScholar (ADMIN)</h2>
+    <div>
+        <a href="/home">Go to Website</a>
+        <a href="/add-scholarship" class="btn-success" style="padding: 5px 10px;">+ Add New</a>
+        <a href="/admin-menu">Admin Menu</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="text-center">Admin Dashboard</h1>
+    
+    <div class="card full-width-card">
+        <h3>Received Applications & Student Details</h3>
+        <p class="text-muted">All academic and personal info is now collected directly within each application.</p>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email / CNIC</th>
+                        <th>Scholarship Name</th>
+                        <th>Degree & Marks</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Date Applied</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (applications.length > 0) { %>
+                        <% applications.forEach(a => { %>
+                            <tr>
+                                <td><strong><%= a.studentName %></strong></td>
+                                <td>
+                                    <small><%= a.studentEmail %></small><br>
+                                    <small class="text-gray"><%= a.studentCnic %></small>
+                                </td>
+                                <td class="text-secondary"><strong><%= a.scholarshipName %></strong></td>
+                                <td>
+                                    <span class="status-pill status-approved" style="background: #e8f5e9;"><%= a.recentDegree %></span><br>
+                                    <strong><%= a.marks %>%</strong>
+                                </td>
+                                <td>
+                                    <span class="status-pill <%= a.status === 'Pending' ? 'status-pending' : (a.status === 'Selected' ? 'status-approved' : 'status-pill' ) %>" 
+                                          style="<%= a.status === 'Not Selected' ? 'background:#ffebee; color:#e74c3c;' : '' %>">
+                                        <%= a.status %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div style="display: flex; gap: 5px;">
+                                        <a href="/update-status/<%= a._id %>/Selected" class="btn-success" style="padding: 5px; font-size: 11px;">Select</a>
+                                        <a href="/update-status/<%= a._id %>/Not Selected" class="btn-danger" style="padding: 5px; font-size: 11px;">Reject</a>
+                                        <a href="/delete-application/<%= a._id %>" onclick="return confirm('Delete this application?')" class="btn-delete" style="margin-left:5px;">X</a>
+                                    </div>
+                                </td>
+                                <td><%= a.appliedDate.toDateString() %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="7" class="text-center" style="padding: 30px;">No applications received yet.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+        <h2>Manage Active Scholarships</h2>
+        <div class="scholarship-grid">
+            <% scholarships.forEach(s => { %>
+                <div class="card" style="flex-direction: row; align-items: center; padding: 15px;">
+                    <div>
+                        <h4 style="margin: 0;"><%= s.name %></h4>
+                        <small><%= s.institute %></small>
+                    </div>
+                    <a href="/delete-scholarship/<%= s._id %>" onclick="return confirm('Are you sure?')" class="btn-delete">Delete</a>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <div class="text-center" style="margin-top: 30px;">
+        <a href="/admin-menu" class="text-gray">← Return to Admin Menu</a>
+    </div>
+</div>
+</body>
+</html>

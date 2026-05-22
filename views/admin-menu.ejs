@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Admin Control Panel</title>
+</head>
+<body>
+    <nav>
+        <h2 style="color: white; margin:0;">EduScholar Admin</h2>
+        <div>
+            <a href="/add-scholarship" style="background: #27ae60; border-radius: 4px; padding: 5px 12px; font-weight: bold;">+ Add Scholarship</a>
+            <a href="/home">View Site</a>
+            <a href="/" style="background: #e74c3c; border-radius: 4px; padding: 5px 10px;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin-top: 50px;">
+        <h1 style="text-align: center; margin-bottom: 30px;">Admin Control Panel</h1>
+        
+        <div class="scholarship-grid"> 
+            <div class="card">
+                <h3>View Applications & Status</h3>
+                <p>Check all student applications and update their selection status.</p>
+                <a href="/admin-panel-secret" class="apply-btn-link">
+                    <button class="apply-btn" style="background: #3498db; width: 100%;">Go to Admin Dashboard</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Upload Selected List (PDF/Excel)</h3>
+                <form action="/upload-list" method="POST" enctype="multipart/form-data" style="background: transparent; padding: 0; box-shadow: none;">
+                    <label>List Title:</label>
+                    <input type="text" name="title" placeholder="e.g., Merit List 2026" required>
+                    
+                    <label>Select File:</label>
+                    <input type="file" name="resultFile" accept=".pdf, .xlsx, .xls" required style="border: 2px dashed #3498db; padding: 15px; background: #f9f9f9;">
+                    
+                    <button type="submit" class="apply-btn" style="background: #27ae60; width: 100%; margin-top: 10px;">Upload Result File</button>
+                </form>
+            </div>
+        </div>
+
+        <% if (typeof resultFiles !== 'undefined' && resultFiles.length > 0) { %>
+            <div class="card" style="margin-top: 30px; width: 100%;">
+                <h3>Manage Uploaded Result Files</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background: #f4f7f6; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Title</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Date</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% resultFiles.forEach(file => { %>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #eee;"><%= file.title %></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #eee;"><%= file.uploadDate.toDateString() %></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                    <a href="/delete-file/<%= file._id %>" onclick="return confirm('Are you sure?')" style="color: #e74c3c; text-decoration: none; font-weight: bold;">Delete</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

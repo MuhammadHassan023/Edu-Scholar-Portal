@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Add Scholarship</title>
+</head>
+<body>
+    <nav>
+    <h2 style="color: white; margin:0;">EduScholar</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/add-scholarship">Add Scholarship</a>
+        <a href="/admin-view" class="admin-btn-nav">Admin Dashboard</a>
+    </div>
+</nav>
+    <div class="container">
+        <form action="/add-scholarship" method="POST">
+            <h2 style="text-align: center;">Post New Scholarship</h2>
+            <input type="text" name="name" placeholder="Scholarship Name" required>
+            <input type="text" name="institute" placeholder="University/Institute" required>
+            <input type="text" name="country" placeholder="Country" required>
+            <input type="number" name="minMarks" placeholder="Min Marks Required (%)" required>
+            <textarea name="benefits" placeholder="Benefits (Monthly Stipend, Free Hostel etc.)" rows="4"></textarea>
+            <button type="submit">Publish Scholarship</button>
+            <p style="text-align: center;"><a href="/">Back to Home</a></p>
+        </form>
+    </div>
+</body>
+</html>

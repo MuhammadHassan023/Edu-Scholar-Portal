@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Admin Login</title>
+</head>
+<body>
+    <div class="container" style="max-width: 400px; margin-top: 100px;">
+        <div class="apply-container">
+            <h2 style="text-align: center;">Teacher / Admin Login</h2>
+            <% if (error) { %>
+                <p style="color: red; text-align: center;"><%= error %></p>
+            <% } %>
+            <form action="/admin-login" method="POST">
+                <label>Enter Secret Password</label>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <button type="submit">Login to Dashboard</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">
+                <a href="/" style="text-decoration: none; color: #666;">← Back to Home</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

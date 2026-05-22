@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>EduScholar | Home</title>
+</head>
+
+<body>
+    <nav>
+        <h2 style="color: white; margin:0;">EduScholar</h2>
+        <div>
+            <a href="/home">Home</a>
+
+            <% if (isAdmin) { %>
+                <a href="/add-scholarship" style="background: #27ae60; border-radius: 4px; padding: 5px 10px;">+ Add Scholarship</a>
+                <a href="/admin-menu">Admin Menu</a>
+                <a href="/admin-panel-secret">Applications</a>
+                <a href="/" style="background: #e74c3c; border-radius: 4px; padding: 5px 10px;">Logout</a>
+            <% } else { %>
+                <a href="/login" style="background: rgba(255,255,255,0.2); border-radius: 4px; padding: 5px 10px;">Admin Panel</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div class="container">
+        <% if (resultFiles && resultFiles.length > 0) { %>
+            <div style="background: #e3f2fd; padding: 25px; border-radius: 12px; margin: 20px 0 40px 0; border-left: 10px solid #1976d2; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                <h2 style="margin-top: 0; color: #1976d2; display: flex; align-items: center; gap: 10px;">
+                    📢 Latest Scholarship Results
+                </h2>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+                    <% resultFiles.forEach(file => { %>
+                        <div style="background: white; padding: 15px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                            <div>
+                                <span style="font-weight: bold; color: #2c3e50; font-size: 1.1rem;"><%= file.title %></span>
+                                <br>
+                                <small style="color: #7f8c8d;">Uploaded on: <%= file.uploadDate.toDateString() %></small>
+                            </div>
+                            <a href="/uploads/<%= file.fileName %>" target="_blank">
+                                <button style="background-color: #27ae60; padding: 8px 20px; font-size: 14px; margin: 0; cursor: pointer;">View Result</button>
+                            </a>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        <% } %>
+
+        <div style="margin: 20px 0;">
+            <form action="/home" method="GET" style="max-width: 100%; display: flex; gap: 10px; background: #f4f7f6; padding: 15px; border-radius: 8px; box-shadow: none;">
+                <input type="text" name="search" placeholder="Search by Country or Scholarship Name..." style="flex: 1; margin: 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="submit" style="width: 120px; margin: 0; background-color: var(--secondary);">Search</button>
+            </form>
+        </div>
+
+        <h1 style="margin-bottom: 20px;">Available Scholarships</h1>
+
+        <div class="scholarship-grid">
+            <% if (scholarships.length > 0) { %>
+                <% scholarships.forEach(s => { %>
+                    <div class="card">
+                        <h3><%= s.name %></h3>
+                        <p><strong>Institute:</strong> <%= s.institute %></p>
+                        <p><strong>Country:</strong> <%= s.country %></p>
+                        <p><strong>Benefits:</strong> <%= s.benefits %></p>
+                        <p><strong>Requirement:</strong> Min <%= s.minMarks %>% Marks</p>
+                        
+                        <a href="/apply/<%= s._id %>" class="apply-btn-link">
+                            <button class="apply-btn">Apply Now</button>
+                        </a>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p style="text-align: center; color: #666; width: 100%;">No scholarships found. Try a different search.</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Student Registration - EduScholar</title>
+</head>
+
+<body>
+    <nav>
+        <h2 style="color: white; margin:0;">EduScholar</h2>
+        <div>
+            <a href="/home">Home</a>
+            <a href="/register">Student Profile</a>
+            <% if (typeof isAdmin !=='undefined' && isAdmin) { %>
+                <a href="/add-scholarship">Add Scholarship</a>
+                <a href="/admin-panel-secret">Admin Dashboard</a>
+                <% } %>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="apply-container" style="max-width: 700px; margin-top: 30px;">
+            <h1 style="text-align: center; color: var(--primary);">Student Registration</h1>
+            <p style="text-align: center; color: #666;">Create your profile to find matching scholarships</p>
+
+            <form action="/register-student" method="POST">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="example@mail.com" required>
+
+                <label>CNIC Number</label>
+                <input type="text" name="cnic" placeholder="42101-XXXXXXX-X" required>
+
+                <h3 style="color: var(--secondary); margin-top: 20px; border-bottom: 1px solid #ddd;">Educational
+                    History</h3>
+
+                <label>Most Recent Degree</label>
+                <input type="text" name="recentDegree" placeholder="e.g. Matric / FSc" required>
+
+                <label>Marks Percentage (%)</label>
+                <input type="number" name="marks" placeholder="e.g. 85" required>
+
+                <label>Passing Year</label>
+                <input type="number" name="passingYear" placeholder="2023" required>
+
+                <button type="submit" style="margin-top: 20px;">Register Profile</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
